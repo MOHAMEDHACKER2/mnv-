@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنصة الإسلامية الشاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f4c3a">
+
+    <style>
+        /* --- لوحة الألوان والهوية البصرية --- */
+        :root {
+            --primary-color: #0f4c3a;
+            --secondary-color: #1b7357;
+            --accent-color: #dfb15b;
+            --bg-color: #f4f7f5;
+            --card-bg: #ffffff;
+            --text-color: #2b3a34;
+            --text-muted: #6e827a;
+            --border-color: #e2e8e5;
+            --shadow: 0 4px 12px rgba(15, 76, 58, 0.08);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #07221a;
+            --secondary-color: #0f4c3a;
+            --accent-color: #f3c66f;
+            --bg-color: #0d1512;
+            --card-bg: #14211c;
+            --text-color: #e4ece8;
+            --text-muted: #8fa39b;
+            --border-color: #1f332b;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            padding-bottom: 240px; /* مساحة كافية للمشغلات والأشرطة السفلية */
+        }
+
+        /* --- شريط التنقل العلوي للموبايل --- */
+        .navbar {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .nav-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle, .upload-btn-trigger {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle {
+            font-size: 1.2rem;
+            padding: 4px;
+        }
+
+        .upload-btn-trigger {
+            background: linear-gradient(45deg, var(--accent-color), #c4963f);
+            color: var(--primary-color);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        /* --- القائمة السفلية للتنقل --- */
+        .mobile-nav-bar {
+            position: fixed;
+            bottom: 42px; 
+            left: 0; width: 100%;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 1999;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .mobile-nav-item i {
+            font-size: 1.3rem;
+            margin-bottom: 2px;
+            transition: var(--transition);
+        }
+
+        .mobile-nav-item.active {
+            color: var(--secondary-color);
+        }
+        [data-theme="dark"] .mobile-nav-item.active {
+            color: var(--accent-color);
+        }
+
+        /* --- الهيكل الرئيسي --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin: 15px 0 15px 0;
+            border-right: 4px solid var(--accent-color);
+            padding-right: 8px;
+            color: var(--primary-color);
+        }
+        [data-theme="dark"] h2 { color: var(--accent-color); }
+
+        .azkar-group-title {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            margin: 20px 0 10px 0;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        [data-theme="dark"] .azkar-group-title { color: var(--accent-color); }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- بنر الوقت والتاريخ الذكي --- */
+        .time-banner {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px 15px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .egypt-clock {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            font-family: monospace, sans-serif;
+        }
+
+        .zone-selector-wrapper {
+            margin: 12px 0;
+            font-size: 0.85rem;
+        }
+
+        .zone-selector-wrapper select {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid var(--accent-color);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            outline: none;
+            cursor: pointer;
+            margin-top: 6px;
+            width: 90%;
+            max-width: 280px;
+        }
+
+        .zone-selector-wrapper select option {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .date-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .date-badge {
+            background-color: rgba(255, 255, 255, 0.08);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(223, 177, 91, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* --- شريط البحث الفوري --- */
+        .search-area {
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .search-area input {
+            width: 100%;
+            padding: 12px 42px 12px 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            font-size: 0.9rem;
+            box-shadow: var(--shadow);
+            outline: none;
+        }
+
+        .search-area i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* --- شبكة البطاقات للموبايل --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .app-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 10px;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .app-card:active { transform: scale(0.97); }
+
+        .app-card .main-icon {
+            font-size: 1.8rem !important;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .app-card h3 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin: 4px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text-color);
+        }
+
+        .app-card p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-fav-trigger {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            padding: 4px;
+        }
+        .card-fav-trigger.active { color: #d9534f; }
+
+        .card-delete-trigger {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #d9534f;
+            font-size: 1rem;
+            padding: 4px;
+            opacity: 0.8;
+        }
+
+        /* --- كرت الأذكار والمسبحة الإلكترونية --- */
+        .azkar-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .zekr-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .zekr-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .zekr-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .counter-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: auto;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .counter-btn:active { transform: scale(0.95); }
+
+        /* --- مشغل الصوت السفلي المطور --- */
+        .persistent-player {
+            position: fixed;
+            bottom: 92px; left: 0; width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 16px;
+            z-index: 2000;
+            box-shadow: 0 -3px 15px rgba(0,0,0,0.2);
+        }
+
+        .player-upper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .media-meta { max-width: 50%; text-align: right; }
+        .media-meta .title { font-weight: 700; color: var(--accent-color); font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+        .media-meta .subtitle { font-size: 0.75rem; color: #8fa39b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+        .playback-controls { display: flex; align-items: center; gap: 14px; }
+        .playback-controls button { background: none; border: none; color: white; font-size: 1.1rem; cursor: pointer; }
+        .playback-controls .master-play { font-size: 2rem; color: var(--accent-color); }
+
+        /* أزرار التحكم المضافة للمشغل الصوتي المطور */
+        .extra-player-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .extra-player-tools select, .extra-player-tools button {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            font-size: 0.75rem;
+            padding: 4px 6px;
+            border-radius: 6px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .timeline-container { display: flex; align-items: center; gap: 8px; font-size: 0.7rem; }
+        .timeline-rail { width: 100%; height: 5px; background-color: rgba(255,255,255,0.2); border-radius: 3px; cursor: pointer; position: relative; }
+        .timeline-fill { height: 100%; background: linear-gradient(90deg, var(--accent-color), #f3c66f); width: 0%; border-radius: 3px; }
+
+        /* --- نافذة الرفع (Modal) --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            padding: 20px;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: var(--shadow);
+        }
+
+        .modal-header {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        [data-theme="dark"] .modal-header { color: var(--accent-color); }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 0.8rem; }
+        .form-group input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.85rem; outline: none; }
+
+        .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 15px; }
+        .btn { padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+        .btn-primary { background-color: var(--secondary-color); color: white; }
+        .btn-close { background-color: #d9534f; color: white; }
+
+        /* --- شريط حقوق المطور --- */
+        .developer-footer {
+            position: fixed;
+            bottom: 0; left: 0; width: 100%;
+            background-color: #07221a;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2001;
+            border-top: 1px solid var(--accent-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .developer-footer a { color: var(--accent-color); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo"><i class="fa-solid fa-star-and-crescent"></i> منصة التلاوة</div>
+        <div class="nav-tools">
+            <button class="upload-btn-trigger" onclick="openUploadModal()"><i class="fa-solid fa-cloud-arrow-up"></i> رفع نشيد</button>
+            <button class="theme-toggle" onclick="switchTheme()"><i class="fa-solid fa-moon"></i></button>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="search-area">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="appSearchInput" placeholder="بحث سريع في السور والأناشيد المرفوعة..." oninput="executeSearch()">
+        </div>
+
+        <section id="sect-home" class="section active">
+            <div class="time-banner">
+                <div class="egypt-clock" id="liveEgyptClock">00:00:00 م</div>
+                
+                <div class="zone-selector-wrapper">
+                    <label style="font-weight: 600;"><i class="fa-solid fa-earth-americas"></i> تخصيص التوقيت حسب نطاقك:</label><br>
+                    <select id="userTimeZoneSelect" onchange="updateTimeZoneContext()">
+                        <option value="Africa/Cairo">جمهورية مصر العربية (توقيت القاهرة الدقيق)</option>
+                        <option value="Asia/Gaza">فلسطين (القدس الشريف)</option>
+                        <option value="Asia/Riyadh">المملكة العربية السعودية / العراق / الكويت</option>
+                        <option value="Asia/Dubai">الإمارات العربية المتحدة / عمان</option>
+                        <option value="Africa/Tunis">تونس / الجزائر</option>
+                        <option value="Africa/Casablanca">المملكة المغربية</option>
+                        <option value="Africa/Tripoli">ليبيا</option>
+                        <option value="Africa/Khartoum">Sudan</option>
+                        <option value="Asia/Amman">الأردن / سوريا / لبنان</option>
+                        <option value="Europe/London">توقيت جرينتش (لندن)</option>
+                    </select>
+                </div>
+
+                <div class="date-container">
+                    <div class="date-badge"><i class="fa-solid fa-calendar-days" style="color:var(--accent-color);"></i> <span id="gregorianDate">--</span></div>
+                    <div class="date-badge"><i class="fa-solid fa-moon" style="color:var(--accent-color);"></i> <span id="hijriDate">--</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sect-songs" class="section">
+            <h2>الأناشيد المرفوعة محلياً</h2>
+            <div class="cards-grid" id="container-songs"></div>
+        </section>
+
+        <section id="sect-reciters" class="section">
+            <h2>المصحف الصوتي الكامل</h2>
+            <div style="margin-bottom: 15px;">
+                <select id="reciterDropdown" onchange="triggerReciterSuras()" style="padding: 10px; border-radius: 8px; width: 100%; background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); font-weight: 600; font-size: 0.85rem;">
+                    <option value="">-- جاري جلب كبار القراء والمشايخ --</option>
+                </select>
+            </div>
+            <div class="cards-grid" id="container-quran-audio"></div>
+        </section>
+
+        <section id="sect-azkar" class="section">
+            <h2>الأذكار اليومية والمسبحة الرقمية</h2>
+            <div class="azkar-container">
+                
+                <div class="azkar-group-title"><i class="fa-solid fa-sun"></i> أذكار الصباح والمساء الثابتة:</div>
+                
+                <div class="zekr-card">
+                    <p class="zekr-text">"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"</p>
+                    <span class="zekr-hint">تقال مرة واحدة صباحاً ومساءً</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 1)">العداد: <span class="count">0</span> / 1</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ"</p>
+                    <span class="zekr-hint">من قالها ثلاثاً لم يضره شيء</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 3)">العداد: <span class="count">0</span> / 3</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"رضيتُ باللهِ ربًّا، وبالإسلامِ دينًا، وبمحمَّدٍ صلَّى اللهُ عليه وسلَّم نبيًّا"</p>
+                    <span class="zekr-hint">من قالها ثلاثاً كان حقاً على الله أن يرضيه</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 3)">العداد: <span class="count">0</span> / 3</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ"</p>
+                    <span class="zekr-hint">من قالها سبع مرات كفاه الله ما أهمه من أمر الدنيا والآخرة</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 7)">العداد: <span class="count">0</span> / 7</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ"</p>
+                    <span class="zekr-hint">تقال صباحاً ومساءً لطلب التوفيق</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 1)">العداد: <span class="count">0</span> / 1</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ"</p>
+                    <span class="zekr-hint">تُقال 3 مرات حماية وتحصيناً</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 3)">العداد: <span class="count">0</span> / 3</button>
+                </div>
+
+                <div class="azkar-group-title"><i class="fa-solid fa-wand-magic-sparkles"></i> تسابيح واستغفارات جالبة للرزق والراحة:</div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"سُبْحَانَ اللهِ وَبِحَمْدِهِ"</p>
+                    <span class="zekr-hint">مائة مرة: تحط خطاياه وإن كانت مثل زبد البحر</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 100)">العداد: <span class="count">0</span> / 100</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ"</p>
+                    <span class="zekr-hint">ممحاة الذنوب ومفتاح الكرب والرزق</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 100)">العداد: <span class="count">0</span> / 100</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"</p>
+                    <span class="zekr-hint">حرزٌ من الشيطان وكسبٌ للمئات من الحسنات</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 100)">العداد: <span class="count">0</span> / 100</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"سُبْحَانَ اللَّهِ ، وَالْحَمْدُ لِلَّهِ ، وَلَا إِلَهَ إِلَّا اللَّهُ ، وَاللَّهُ أَكْبَرُ"</p>
+                    <span class="zekr-hint">الباقيات الصالحات وأحب الكلام إلى الله</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 33)">العداد: <span class="count">0</span> / 33</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ العَلِيِّ العَظِيمِ"</p>
+                    <span class="zekr-hint">كنز من كنوز الجنة وراحة للبال</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 50)">العداد: <span class="count">0</span> / 50</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ"</p>
+                    <span class="zekr-hint">دعوة ذي النون التي لم يدعُ بها مسلم في كرب إلا استجاب الله له</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 10)">العداد: <span class="count">0</span> / 10</button>
+                </div>
+
+                <div class="azkar-group-title"><i class="fa-solid fa-heart"></i> الصلاة على النبي المختار والأدعية المستجابة:</div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ"</p>
+                    <span class="zekr-hint">من صلى عليّ صلاة صلى الله عليه بها عشراً، وبها تُكفى همك</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 50)">العداد: <span class="count">0</span> / 50</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي"</p>
+                    <span class="zekr-hint">الدعاء الجامع لخير الدنيا والآخرة</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 10)">العداد: <span class="count">0</span> / 10</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ"</p>
+                    <span class="zekr-hint">من أكثر دعوات النبي صلى الله عليه وسلم</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 10)">العداد: <span class="count">0</span> / 10</button>
+                </div>
+
+                <div class="zekr-card">
+                    <p class="zekr-text">"سُبْحَانَ اللهِ وَبِحَمْدِهِ ، سُبْحَانَ اللهِ العَظِيمِ"</p>
+                    <span class="zekr-hint">كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن</span>
+                    <button class="counter-btn" onclick="triggerTasbih(this, 33)">العداد: <span class="count">0</span> / 33</button>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="sect-favorites" class="section">
+            <h2>قائمة مفضلاتي الصوتية</h2>
+            <div class="cards-grid" id="container-favorites"></div>
+        </section>
+    </div>
+
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>رفع أنشودة أو مادة صوتية</span>
+                <i class="fa-solid fa-xmark" style="cursor:pointer; font-size: 1.2rem;" onclick="closeUploadModal()"></i>
+            </div>
+            <div class="form-group">
+                <label>العنوان:</label>
+                <input type="text" id="customSongTitle" placeholder="مثال: أنشودة ترحيبية">
+            </div>
+            <div class="form-group">
+                <label>المنشد / القارئ:</label>
+                <input type="text" id="customSongAuthor" placeholder="مثال: صوت عذب">
+            </div>
+            <div class="form-group">
+                <label>الملف الصوتي:</label>
+                <input type="file" id="customSongFile" accept="audio/*">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-close" onclick="closeUploadModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="handleUserUpload()">حفظ بالتطبيق</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="persistent-player">
+        <div class="player-upper">
+            <div class="media-meta">
+                <span class="title" id="trackTitleDisplay">في الانتظار...</span>
+                <span class="subtitle" id="trackSubtitleDisplay">اختر سورة أو أنشودة للبدء</span>
+            </div>
+            <div class="playback-controls">
+                <button onclick="navigatePlaylist(-1)"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="master-play" id="btnMasterPlay" onclick="triggerPlaybackToggle()"><i class="fa-solid fa-circle-play"></i></button>
+                <button onclick="navigatePlaylist(1)"><i class="fa-solid fa-forward-step"></i></button>
+            </div>
+            <div class="extra-player-tools">
+                <select id="playbackSpeedSelect" onchange="changePlaybackSpeed()" title="سرعة التشغيل">
+                    <option value="1">1.0x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="2">2.0x</option>
+                </select>
+                <button id="sleepTimerBtn" onclick="toggleSleepTimer()" title="مؤقت النوم"><i class="fa-solid fa-hourglass"></i> <span id="sleepTimerLabel">إيقاف</span></button>
+            </div>
+        </div>
+        <div class="timeline-container">
+            <span id="stampCurrent">00:00</span>
+            <div class="timeline-rail" id="timelineRail" onclick="seekAudioTrack(event)">
+                <div class="timeline-fill" id="timelineFill"></div>
+            </div>
+            <span id="stampTotal">00:00</span>
+        </div>
+    </div>
+
+    <div class="mobile-nav-bar">
+        <div class="mobile-nav-item active" id="tab-home" onclick="navigate('home')">
+            <i class="fa-solid fa-clock"></i><span>الرئيسية</span>
+        </div>
+        <div class="mobile-nav-item" id="tab-songs" onclick="navigate('songs')">
+            <i class="fa-solid fa-music"></i><span>الأناشيد</span>
+        </div>
+        <div class="mobile-nav-item" id="tab-reciters" onclick="navigate('reciters')">
+            <i class="fa-solid fa-book-quran"></i><span>المصحف</span>
+        </div>
+        <div class="mobile-nav-item" id="tab-azkar" onclick="navigate('azkar')">
+            <i class="fa-solid fa-dhikr"></i><span>الأذكار</span>
+        </div>
+        <div class="mobile-nav-item" id="tab-favorites" onclick="navigate('favorites')">
+            <i class="fa-solid fa-star"></i><span>المفضلة</span>
+        </div>
+    </div>
+
+    <footer class="developer-footer">
+        <span><i class="fa-solid fa-code"></i> المطور: <strong>MOHAMED_PIRATE_1@</strong></span>
+        <a href="https://t.me/wtftivjoho" target="_blank"><i class="fa-brands fa-telegram"></i> قناة المطور تليجرام</a>
+    </footer>
+
+    <audio id="coreAudioEngine" style="display: none;"></audio>
+
+    <script>
+        let currentActiveTracklist = [];
+        let currentTrackPointer = 0;
+        let db;
+        let selectedTimeZone = "Africa/Cairo"; 
+        let clockInterval;
+        let sleepTimerTimeout = null;
+
+        const indexQuranSuras = [
+            {n:"الفاتحة"},{n:"البقرة"},{n:"آل عمران"},{n:"النساء"},{n:"المائدة"},{n:"الأنعام"},{n:"الأعراف"},{n:"الأنفال"},{n:"التوبة"},{n:"يونس"},
+            {n:"هود"},{n:"يوسف"},{n:"الرعد"},{n:"إبراهيم"},{n:"الحجر"},{n:"النحل"},{n:"الإسراء"},{n:"الكهف"},{n:"مريم"},{n:"طه"},
+            {n:"الأنبياء"},{n:"الحج"},{n:"المؤمنون"},{n:"النور"},{n:"الفرقان"},{n:"الشعراء"},{n:"النمل"},{n:"القصص"},{n:"العنكبوت"},{n:"الروم"},
+            {n:"لقمان"},{n:"السجدة"},{n:"الأحزاب"},{n:"سبأ"},{n:"فاطر"},{n:"يس"},{n:"الصافات"},{n:"ص"},{n:"الزمر"},{n:"غافر"},
+            {n:"فصلت"},{n:"الشورى"},{n:"الزخرف"},{n:"الدخان"},{n:"الجاثية"},{n:"الأحقاف"},{n:"محمد"},{n:"الفتح"},{n:"الحجرات"},{n:"ق"},
+            {n:"الذاريات"},{n:"الطور"},{n:"النجم"},{n:"القمر"},{n:"الرحمن"},{n:"الواقعة"},{n:"الحديد"},{n:"المجادلة"},{n:"الحشر"},{n:"الممتحنة"},
+            {n:"الصف"},{n:"الجمعة"},{n:"المنافقون"},{n:"التغابن"},{n:"الطلاق"},{n:"التحريم"},{n:"الملك"},{n:"القلم"},{n:"الحاقة"},{n:"المعارج"},
+            {n:"نوح"},{n:"الجن"},{n:"المزمل"},{n:"المدثر"},{n:"القيامة"},{n:"الإنسان"},{n:"المرسلات"},{n:"النبأ"},{n:"النازعات"},{n:"عبس"},
+            {n:"التكوير"},{n:"الانفطار"},{n:"المطففين"},{n:"الانشقاق"},{n:"البروج"},{n:"الطارق"},{n:"الأعلى"},{n:"الغاشية"},{n:"الفجر"},{n:"البلد"},
+            {n:"الشمس"},{n:"الليل"},{n:"الضحى"},{n:"الشرح"},{n:"التين"},{n:"العلق"},{n:"القدر"},{n:"البينة"},{n:"الزلزلة"},{n:"العاديات"},
+            {n:"القارعة"},{n:"التكاثر"},{n:"العصر"},{n:"الهمزة"},{n:"الفيل"},{n:"قريش"},{n:"الماعون"},{n:"الكوثر"},{n:"الكافرون"},{n:"النصر"},
+            {n:"المسد"},{n:"الإخلاص"},{n:"الفلق"},{n:"الناس"}
+        ];
+
+        const coreAudioEngine = document.getElementById('coreAudioEngine');
+
+        window.onload = function() {
+            initClockAndCalendarEngine();
+            initIndexedDB(); 
+            connectRecitersAPI();
+
+            coreAudioEngine.addEventListener('timeupdate', syncTimelineProgress);
+            coreAudioEngine.addEventListener('ended', () => navigatePlaylist(1));
+            
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('service-worker.js').catch(err => console.log("PWA SW Setup"));
+            }
+        };
+
+        function initIndexedDB() {
+            const request = indexedDB.open("IslamicPlatformDB", 3);
+            request.onupgradeneeded = function(e) {
+                db = e.target.result;
+                if (!db.objectStoreNames.contains("userSongs")) db.createObjectStore("userSongs", { keyPath: "id" });
+                if (!db.objectStoreNames.contains("userFavorites")) db.createObjectStore("userFavorites", { keyPath: "id" });
+            };
+            request.onsuccess = function(e) {
+                db = e.target.result;
+                compileSongsDashboard();
+                hydrateFavorites();
+            };
+        }
+
+        function initClockAndCalendarEngine() {
+            if(clockInterval) clearInterval(clockInterval);
+            const runClock = () => {
+                const formatter = new Intl.DateTimeFormat('ar-EG', {
+                    timeZone: selectedTimeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+                });
+                document.getElementById('liveEgyptClock').innerText = formatter.format(new Date());
+            };
+            runClock();
+            clockInterval = setInterval(runClock, 1000);
+
+            const gregOption = new Intl.DateTimeFormat('ar-EG', { timeZone: selectedTimeZone, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('gregorianDate').innerText = gregOption.format(new Date());
+
+            const hijriOption = new Intl.DateTimeFormat('ar-EG-u-ca-islamic', { timeZone: selectedTimeZone, day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById('hijriDate').innerText = hijriOption.format(new Date());
+        }
+
+        function updateTimeZoneContext() {
+            selectedTimeZone = document.getElementById('userTimeZoneSelect').value;
+            initClockAndCalendarEngine();
+        }
+
+        function navigate(sectionId) {
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.mobile-nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById(`sect-${sectionId}`).classList.add('active');
+            document.getElementById(`tab-${sectionId}`).classList.add('active');
+        }
+
+        function openUploadModal() { document.getElementById('uploadModal').style.display = 'flex'; }
+        function closeUploadModal() { document.getElementById('uploadModal').style.display = 'none'; }
+
+        function handleUserUpload() {
+            const title = document.getElementById('customSongTitle').value.trim();
+            const author = document.getElementById('customSongAuthor').value.trim();
+            const fileInput = document.getElementById('customSongFile');
+
+            if (!title || !author || fileInput.files.length === 0) {
+                alert("يرجى ملء الحقول واختيار ملف صوتي صحيح.");
+                return;
+            }
+
+            const file = fileInput.files[0]; 
+            const newTrack = { title, author, src: file, id: "user_" + Date.now() };
+            
+            const tx = db.transaction(["userSongs"], "readwrite");
+            tx.objectStore("userSongs").add(newTrack);
+            tx.oncomplete = function() {
+                alert("تم حفظ المادة الصوتية بنجاح بنظام الأداء العالي!");
+                closeUploadModal();
+                compileSongsDashboard();
+            };
+        }
+
+        function deleteUserSong(e, songId) {
+            e.stopPropagation(); 
+            if(confirm("هل تريد حذف هذا الملف نهائياً؟")) {
+                const tx = db.transaction(["userSongs"], "readwrite");
+                tx.objectStore("userSongs").delete(songId);
+                tx.oncomplete = function() {
+                    const favTx = db.transaction(["userFavorites"], "readwrite");
+                    favTx.objectStore("userFavorites").delete(songId);
+                    favTx.oncomplete = function() {
+                        compileSongsDashboard();
+                        hydrateFavorites();
+                    }
+                };
+            }
+        }
+
+        function compileSongsDashboard() {
+            const container = document.getElementById('container-songs');
+            container.innerHTML = "";
+
+            const tx = db.transaction("userSongs", "readonly");
+            tx.objectStore("userSongs").getAll().onsuccess = function(e) {
+                const tracks = e.target.result;
+                if(tracks.length === 0) {
+                    container.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted); padding:20px; font-size:0.85rem;">لا توجد مواد مرفوعة حالياً. استخدم زر الرفع بالأعلى.</p>';
+                    return;
+                }
+
+                container.innerHTML = tracks.map((song, idx) => `
+                    <div class="app-card" onclick="bootstrapAudioStream(null, '${song.title}', '${song.author}', ${idx}, 'songs_context')">
+                        <i class="fa-solid fa-heart card-fav-trigger" id="fav-icon-${song.id}" onclick="toggleFavItem(event, '${song.id}', '${song.title}', '${song.author}', '')"></i>
+                        <i class="fa-solid fa-trash-can card-delete-trigger" onclick="deleteUserSong(event, '${song.id}')"></i>
+                        <i class="fa-solid fa-music main-icon"></i>
+                        <h3>${song.title}</h3>
+                        <p>${song.author}</p>
+                    </div>
+                `).join('');
+                refreshFavIconsState();
+            };
+        }
+
+        async function connectRecitersAPI() {
+            const dropdown = document.getElementById('reciterDropdown');
+            try {
+                const response = await fetch('https://mp3quran.net/api/v3/reciters?language=ar');
+                const data = await response.json();
+                dropdown.innerHTML = '<option value="">-- اختر فضيلة الشيخ القارئ --</option>';
+                data.reciters.slice(0, 50).forEach(reciter => {
+                    const option = document.createElement('option');
+                    option.value = reciter.moshaf[0].server;
+                    option.textContent = reciter.name;
+                    dropdown.appendChild(option);
+                });
+            } catch (err) {
+                dropdown.innerHTML = '<option value="">خطأ في الاتصال بالخادم السحابي</option>';
+            }
+        }
+
+        function triggerReciterSuras() {
+            const server = document.getElementById('reciterDropdown').value;
+            const grid = document.getElementById('container-quran-audio');
+            if(!server) { grid.innerHTML = ''; return; }
+
+            currentActiveTracklist = [];
+            grid.innerHTML = indexQuranSuras.map((surah, idx) => {
+                const sNum = idx + 1;
+                const url = `${server}${String(sNum).padStart(3, '0')}.mp3`;
+                const authorName = document.getElementById('reciterDropdown').options[document.getElementById('reciterDropdown').selectedIndex].text;
+
+                currentActiveTracklist.push({ id: `quran_${sNum}`, title: `سورة ${surah.n}`, src: url, author: authorName });
+
+                return `
+                    <div class="app-card" onclick="bootstrapAudioStream('${url}', 'سورة ${surah.n}', '${authorName}', ${idx}, 'reciter_context')">
+                        <i class="fa-solid fa-heart card-fav-trigger" id="fav-icon-quran_${sNum}" onclick="toggleFavItem(event, 'quran_${sNum}', 'سورة ${surah.n}', '${authorName}', '${url}')"></i>
+                        <i class="fa-solid fa-circle-play main-icon" style="color: var(--secondary-color);"></i>
+                        <h3>سورة ${surah.n}</h3>
+                        <p>${authorName}</p>
+                    </div>
+                `;
+            }).join('');
+            refreshFavIconsState();
+        }
+
+        function toggleFavItem(e, id, title, author, src) {
+            e.stopPropagation();
+            const tx = db.transaction("userFavorites", "readwrite");
+            const store = tx.objectStore("userFavorites");
+            store.get(id).onsuccess = function(evt) {
+                if (evt.target.result) {
+                    store.delete(id);
+                    document.getElementById(`fav-icon-${id}`)?.classList.remove('active');
+                } else {
+                    store.add({ id, title, author, src });
+                    document.getElementById(`fav-icon-${id}`)?.classList.add('active');
+                }
+                hydrateFavorites();
+            };
+        }
+
+        function refreshFavIconsState() {
+            const tx = db.transaction("userFavorites", "readonly");
+            tx.objectStore("userFavorites").openCursor().onsuccess = function(e) {
+                const cursor = e.target.result;
+                if (cursor) {
+                    const icon = document.getElementById(`fav-icon-${cursor.key}`);
+                    if (icon) icon.classList.add('active');
+                    cursor.continue();
+                }
+            };
+        }
+
+        function hydrateFavorites() {
+            const grid = document.getElementById('container-favorites');
+            if (!db) return;
+
+            const tx = db.transaction("userFavorites", "readonly");
+            tx.objectStore("userFavorites").getAll().onsuccess = function(e) {
+                const favs = e.target.result;
+                if(favs.length === 0) {
+                    grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted); padding:20px; font-size:0.85rem;">قائمة المفضلة فارغة.</p>';
+                    return;
+                }
+
+                grid.innerHTML = favs.map((item, idx) => {
+                    let clickParam = typeof item.src === 'string' ? `'${item.src}'` : 'null';
+                    return `
+                    <div class="app-card" onclick="bootstrapAudioStream(${clickParam}, '${item.title}', '${item.author}', ${idx}, 'fav_context')">
+                        <i class="fa-solid fa-star main-icon" style="color: var(--accent-color);"></i>
+                        <h3>${item.title}</h3>
+                        <p>${item.author}</p>
+                    </div>
+                `}).join('');
+            };
+        }
+
+        function bootstrapAudioStream(url, title, author, pointer, context) {
+            currentTrackPointer = pointer;
+
+            if (context === 'songs_context') {
+                const tx = db.transaction("userSongs", "readonly");
+                tx.objectStore("userSongs").getAll().onsuccess = function(e) {
+                    currentActiveTracklist = e.target.result;
+                    let targetTrack = currentActiveTracklist[currentTrackPointer];
+                    let blobUrl = URL.createObjectURL(targetTrack.src);
+                    executeAudioPlay(blobUrl, targetTrack.title, targetTrack.author);
+                };
+                return;
+            } else if (context === 'fav_context') {
+                const tx = db.transaction("userFavorites", "readonly");
+                tx.objectStore("userFavorites").getAll().onsuccess = function(e) {
+                    currentActiveTracklist = e.target.result;
+                    let targetTrack = currentActiveTracklist[currentTrackPointer];
+                    let finalSrc = typeof targetTrack.src === 'string' ? targetTrack.src : URL.createObjectURL(targetTrack.src);
+                    executeAudioPlay(finalSrc, targetTrack.title, targetTrack.author);
+                };
+                return;
+            }
+            executeAudioPlay(url, title, author);
+        }
+
+        function executeAudioPlay(url, title, author) {
+            coreAudioEngine.src = url;
+            coreAudioEngine.playbackRate = parseFloat(document.getElementById('playbackSpeedSelect').value);
+            
+            coreAudioEngine.play().catch(err => console.log("تعذر التشغيل التلقائي"));
+            document.getElementById('trackTitleDisplay').innerText = title;
+            document.getElementById('trackSubtitleDisplay').innerText = author;
+            document.getElementById('btnMasterPlay').innerHTML = '<i class="fa-solid fa-circle-pause"></i>';
+
+            if ('mediaSession' in navigator) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: title,
+                    artist: author,
+                    album: 'منصة التلاوة الإسلامية',
+                    artwork: [{ src: 'https://cdn-icons-png.flaticon.com/512/1900/1900760.png', sizes: '512x512', type: 'image/png' }]
+                });
+
+                navigator.mediaSession.setActionHandler('play', () => triggerPlaybackToggle());
+                navigator.mediaSession.setActionHandler('pause', () => triggerPlaybackToggle());
+                navigator.mediaSession.setActionHandler('previoustrack', () => navigatePlaylist(-1));
+                navigator.mediaSession.setActionHandler('nexttrack', () => navigatePlaylist(1));
+            }
+        }
+
+        function triggerPlaybackToggle() {
+            if (coreAudioEngine.paused) {
+                coreAudioEngine.play();
+                document.getElementById('btnMasterPlay').innerHTML = '<i class="fa-solid fa-circle-pause"></i>';
+            } else {
+                coreAudioEngine.pause();
+                document.getElementById('btnMasterPlay').innerHTML = '<i class="fa-solid fa-circle-play"></i>';
+            }
+        }
+
+        function syncTimelineProgress() {
+            const fill = document.getElementById('timelineFill');
+            if(coreAudioEngine.duration) {
+                const percentage = (coreAudioEngine.currentTime / coreAudioEngine.duration) * 100;
+                fill.style.width = `${percentage}%`;
+                document.getElementById('stampCurrent').innerText = convertSecsToTimeFormat(coreAudioEngine.currentTime);
+                document.getElementById('stampTotal').innerText = convertSecsToTimeFormat(coreAudioEngine.duration);
+            }
+        }
+
+        function seekAudioTrack(e) {
+            const rail = document.getElementById('timelineRail');
+            coreAudioEngine.currentTime = (e.offsetX / rail.clientWidth) * coreAudioEngine.duration;
+        }
+
+        function navigatePlaylist(step) {
+            const target = currentTrackPointer + step;
+            if(target >= 0 && target < currentActiveTracklist.length) {
+                currentTrackPointer = target;
+                const t = currentActiveTracklist[currentTrackPointer];
+                let finalSrc = (t.src && typeof t.src === 'string') ? t.src : (t.src ? URL.createObjectURL(t.src) : null);
+                
+                if(!finalSrc && context === 'songs_context') {
+                    bootstrapAudioStream(null, t.title, t.author, currentTrackPointer, 'songs_context');
+                } else {
+                    executeAudioPlay(finalSrc, t.title, t.author);
+                }
+            }
+        }
+
+        function convertSecsToTimeFormat(time) {
+            const m = Math.floor(time / 60); const s = Math.floor(time % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function switchTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            document.documentElement.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+        }
+
+        function executeSearch() {
+            const query = document.getElementById('appSearchInput').value.toLowerCase();
+            document.querySelectorAll('.app-card').forEach(card => {
+                const match = card.querySelector('h3').innerText.toLowerCase().includes(query);
+                card.style.display = match ? 'block' : 'none';
+            });
+        }
+        
+        function changePlaybackSpeed() {
+            const speed = document.getElementById('playbackSpeedSelect').value;
+            coreAudioEngine.playbackRate = parseFloat(speed);
+        }
+
+        function toggleSleepTimer() {
+            if (sleepTimerTimeout) {
+                clearTimeout(sleepTimerTimeout);
+                sleepTimerTimeout = null;
+                document.getElementById('sleepTimerLabel').innerText = "إيقاف";
+                alert("تم إلغاء مؤقت النوم.");
+            } else {
+                let minutes = prompt("بعد كم دقيقة ترغب في إيقاف الصوت تلقائياً؟", "15");
+                if (minutes && !isNaN(minutes)) {
+                    document.getElementById('sleepTimerLabel').innerText = minutes + " د";
+                    sleepTimerTimeout = setTimeout(() => {
+                        coreAudioEngine.pause();
+                        document.getElementById('btnMasterPlay').innerHTML = '<i class="fa-solid fa-circle-play"></i>';
+                        document.getElementById('sleepTimerLabel').innerText = "إيقاف";
+                        sleepTimerTimeout = null;
+                        alert("توقف التطبيق مؤقتاً بناءً على مؤقت النوم المسبق.");
+                    }, minutes * 60 * 1000);
+                }
+            }
+        }
+
+        function triggerTasbih(btn, target) {
+            const countSpan = btn.querySelector('.count');
+            let currentCount = parseInt(countSpan.innerText);
+            currentCount++;
+            countSpan.innerText = currentCount;
+
+            if ('vibrate' in navigator) {
+                navigator.vibrate(45); 
+            }
+
+            if (currentCount >= target) {
+                if ('vibrate' in navigator) navigator.vibrate([100, 50, 100]);
+                btn.style.backgroundColor = "#dfb15b";
+                btn.style.color = "#0f4c3a";
+            }
+        }
+    </script>
+</body>
+</html>
